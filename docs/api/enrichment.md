@@ -1,0 +1,3 @@
+# `sakura.enrichment`
+
+::: sakura.enrichment

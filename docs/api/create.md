@@ -1,0 +1,3 @@
+# `sakura.create`
+
+::: sakura.create

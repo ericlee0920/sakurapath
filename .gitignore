@@ -1,0 +1,19 @@
+# Virtual / conda environments
+.venv/
+venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Generated tutorial outputs, downloaded data, and built docs
+example/output/
+example/data/
+site/
+docs/tutorials/

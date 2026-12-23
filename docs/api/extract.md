@@ -1,0 +1,3 @@
+# `sakura.extract`
+
+::: sakura.extract

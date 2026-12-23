@@ -1,0 +1,3 @@
+# `sakura.annotate`
+
+::: sakura.annotate

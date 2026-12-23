@@ -1,0 +1,69 @@
+[project]
+site_name = "Sakura"
+site_description = "A single stop for single-cell spatial multiomics analysis."
+site_url = "https://ericlee0920.github.io/sakurapath/"
+repo_url = "https://github.com/ericlee0920/sakurapath"
+repo_name = "ericlee0920/sakurapath"
+edit_uri = "edit/main/docs/"
+
+nav = [
+    { "Home" = "index.md" },
+    { "Installation" = "installation.md" },
+    { "Tutorials" = [
+        { "A1: Pre-processing" = "tutorials/A1_pre-processing.md" },
+        { "A2: Phenotyping" = "tutorials/A2_phenotyping.md" },
+        { "A3: Spatial Analysis" = "tutorials/A3_spatial-analysis.md" },
+        { "A4: Advanced Analysis" = "tutorials/A4_advanced-analysis.md" },
+        { "A5: Label Transfer" = "tutorials/A5_label-transfer.md" },
+    ]},
+    { "API Reference" = [
+        "api/index.md",
+        { "extract" = "api/extract.md" },
+        { "segment" = "api/segment.md" },
+        { "preprocess" = "api/preprocess.md" },
+        { "annotate" = "api/annotate.md" },
+        { "enrichment" = "api/enrichment.md" },
+        { "spatial_stats" = "api/spatial_stats.md" },
+        { "visualize" = "api/visualize.md" },
+        { "create" = "api/create.md" },
+    ]},
+]
+
+[project.theme]
+features = [
+    "navigation.tabs",
+    "navigation.sections",
+    "navigation.top",
+    "navigation.indexes",
+    "search.suggest",
+    "search.highlight",
+    "content.code.copy",
+    "toc.follow",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "pink"
+accent = "deep purple"
+toggle = { icon = "lucide/moon", name = "Switch to dark mode" }
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "pink"
+accent = "deep purple"
+toggle = { icon = "lucide/sun", name = "Switch to light mode" }
+
+[project.plugins.search]
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["."]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+show_source = true
+show_root_heading = true
+show_root_full_path = false
+show_signature_annotations = true
+separate_signature = true
+members_order = "source"
+filters = ["!^_"]

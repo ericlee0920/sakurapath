@@ -1,0 +1,3 @@
+# `sakura.segment`
+
+::: sakura.segment

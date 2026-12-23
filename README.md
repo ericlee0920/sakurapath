@@ -1,0 +1,58 @@
+# Sakura
+A single stop for single-cell spatial multiomics analysis.
+
+@ Eric Lee, Tina Hsu, 2026.
+
+## Quick Start
+Install from PyPI (note the distribution name is `sakurapath`, and the Python import name is `sakura`):
+```commandline
+pip install sakurapath
+```
+For optional transcriptomics label transfer support (`strategy="celltypist"`):
+```commandline
+pip install "sakurapath[celltypist]"
+```
+
+## For Developers
+Clone this repo:
+```commandline
+git clone https://github.com/ericlee0920/sakurapath.git
+```
+
+## Dependencies
+The list of required libraries are in `requirements.txt`.
+
+## Quick Documentation
+Full API reference and rendered tutorials are built with [Zensical](https://zensical.org/) and configured for GitHub Pages (`https://ericlee0920.github.io/sakurapath/`). To preview locally, see `docs/installation.md` (`zensical serve`).
+
+Quick start by going through the files in `example/`!
+
+### Supporting inputs
+1. **tiff** files: multiplexed image stacks.
+
+2. **h5ad** files: segmented images in AnnData objects.
+
+Modality specific file types of the following are supported:
+- **mcd** files: machine files from Hyperion (Imaging Mass Cytometry).
+
+### Example: Working with IMC data
+Below we outline an example workflow to analyze IMC data using the notebooks in `example/`:
+
+1. **`example/A1_pre-processing.ipynb`**
+   Downloads the example tonsil IMC `.mcd` file from [Sakura-Data](https://github.com/ericlee0920/Sakura-Data/tree/main/tonsil_imc) (if not already present), extracts TIFFs, segments with Cellpose (with QC plots), and creates a normalized `AnnData` object using `sakura.extract`, `sakura.segment`, and `sakura.preprocess`.
+
+2. **`example/A2_phenotyping.ipynb`**
+   Performs Leiden clustering, cell phenotype annotation, quality checks, and cell niche clustering using `sakura.annotate` and `sakura.visualize`.
+
+3. **`example/A3_spatial-analysis.ipynb`**
+   Runs spatial visualization, spatial graph construction, adjacency enrichment, compartment analysis, hotspot detection, and ligand-receptor accessibility using `sakura.spatial_stats` and `sakura.enrichment`.
+
+4. **`example/A4_advanced-analysis.ipynb`**
+   Advanced marker correlations and spatial statistics (hexbin, ridgeplot, pairwise correlation, Ripley's L / cross-L, Moran's I, Lee's L).
+
+5. **`example/A5_label-transfer.ipynb`**
+   Simulates spatial proteomics (continuous Gaussian) and spatial transcriptomics (raw Negative Binomial counts) datasets using `sakura.create` and demonstrates `sakura.annotate.transfer_labels()` with Random Forest (`strategy="rf"`) and optional CellTypist (`strategy="celltypist"`).
+
+
+## License
+Sakura is licensed under the GNU GENERAL PUBLIC LICENSE.
