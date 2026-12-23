@@ -1,4 +1,11 @@
 # Sakura
+
+[![PyPI version](https://img.shields.io/pypi/v/sakurapath.svg)](https://pypi.org/project/sakurapath/)
+[![Python versions](https://img.shields.io/pypi/pyversions/sakurapath.svg)](https://pypi.org/project/sakurapath/)
+[![Docs](https://img.shields.io/badge/docs-zensical-e91e63.svg)](https://ericlee0920.github.io/sakurapath/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25559854.svg)](https://doi.org/10.5281/zenodo.25559854)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
 A single stop for single-cell spatial multiomics analysis.
 
 @ Eric Lee, Tina Hsu, 2026.
@@ -23,7 +30,7 @@ git clone https://github.com/ericlee0920/sakurapath.git
 The list of required libraries are in `requirements.txt`.
 
 ## Quick Documentation
-Full API reference and rendered tutorials are configured `https://ericlee0920.github.io/sakurapath/`. To preview locally, see `docs/installation.md` (`zensical serve`).
+Full API reference and rendered tutorials are available at [ericlee0920.github.io/sakurapath](https://ericlee0920.github.io/sakurapath/). To preview locally, see `docs/installation.md` (`zensical serve`).
 
 Quick start by going through the files in `example/`!
 
