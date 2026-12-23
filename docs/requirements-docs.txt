@@ -1,3 +1,4 @@
 zensical
 mkdocstrings[python]>=0.25
 nbconvert>=7.0
+pymdown-extensions<12
