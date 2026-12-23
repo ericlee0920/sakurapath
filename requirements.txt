@@ -13,7 +13,6 @@ pyarrow>=25.0.1
 readimc~=0.6.2
 xtiff~=0.7.9
 opencv-python~=4.8.1.78
-# deepcell==0.12.6  # Phased out: DeepCell moved weights behind token auth
 igraph~=0.11.9
 leidenalg~=0.10.2
 cellpose~=4.2.1.1

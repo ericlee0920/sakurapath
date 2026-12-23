@@ -23,7 +23,7 @@ git clone https://github.com/ericlee0920/sakurapath.git
 The list of required libraries are in `requirements.txt`.
 
 ## Quick Documentation
-Full API reference and rendered tutorials are built with [Zensical](https://zensical.org/) and configured for GitHub Pages (`https://ericlee0920.github.io/sakurapath/`). To preview locally, see `docs/installation.md` (`zensical serve`).
+Full API reference and rendered tutorials are configured [HERE](`https://ericlee0920.github.io/sakurapath/`). To preview locally, see `docs/installation.md` (`zensical serve`).
 
 Quick start by going through the files in `example/`!
 
@@ -56,3 +56,13 @@ Below we outline an example workflow to analyze IMC data using the notebooks in 
 
 ## License
 Sakura is licensed under the GNU GENERAL PUBLIC LICENSE.
+
+## Cite
+Sakura is described here:
+- Lee E. University of British Columbia 2026. [Single-cell spatial profiling of aging and neoplastic tissue ecosystems.](https://dx.doi.org/10.14288/1.0455566)
+
+Sakura is used in the following papers:
+- Wu, Lee et al. bioRxiv 2026. [Single-cell spatial multi-omic characterization of the tumour microenvironment in transformed follicular lymphoma.](https://doi.org/10.64898/2026.08.11.743383)
+
+- Zaikova et al. medRxiv 2026. [Multimodal modC enabled plasma ctDNA detection of residual disease in early stage triple negative breast cancer.](https://doi.org/10.64898/2026.12.18.26370666)
+
