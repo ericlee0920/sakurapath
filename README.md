@@ -23,7 +23,7 @@ git clone https://github.com/ericlee0920/sakurapath.git
 The list of required libraries are in `requirements.txt`.
 
 ## Quick Documentation
-Full API reference and rendered tutorials are configured [HERE](`https://ericlee0920.github.io/sakurapath/`). To preview locally, see `docs/installation.md` (`zensical serve`).
+Full API reference and rendered tutorials are configured `https://ericlee0920.github.io/sakurapath/`. To preview locally, see `docs/installation.md` (`zensical serve`).
 
 Quick start by going through the files in `example/`!
 
