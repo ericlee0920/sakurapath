@@ -189,13 +189,15 @@ def _run_cellpose_app(
         _WORKER_CELLPOSE_MODEL = models.CellposeModel(gpu=False, pretrained_model=pretrained_model)
         _WORKER_CELLPOSE_NAME = pretrained_model
 
-    # Cellpose 4.x no longer requires explicit channels=[cyto, nuc]
-    masks = _WORKER_CELLPOSE_MODEL.eval(
+    # Cellpose 4.x no longer requires explicit channels=[cyto, nuc].
+    # Newer Cellpose versions may return the masks ndarray directly instead of a tuple.
+    result = _WORKER_CELLPOSE_MODEL.eval(
         x,
         diameter=diameter,
         flow_threshold=flow_threshold,
         cellprob_threshold=cellprob_threshold
-    )[0]
+    )
+    masks = result[0] if isinstance(result, tuple) else result
 
     return masks
 
