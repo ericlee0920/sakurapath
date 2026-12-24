@@ -14,7 +14,7 @@ def _read_requirements(path: Path):
 
 setup(
     name="sakurapath",
-    version="0.1.1",
+    version="0.1.2",
     description="A single stop for single-cell spatial multiomics analysis.",
     long_description=README,
     long_description_content_type="text/markdown",
