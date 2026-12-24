@@ -130,8 +130,14 @@ def run_cellpose_segmentation_single(
     file_name = os.path.basename(image_path)
     print(f"Processing {file_name}")
 
-    # Read image
-    img = skio.imread(image_path)
+    # Read image (bypass OME-series parser so newer tifffile reads raw (C, H, W) pages cleanly)
+    if image_path.suffix.lower() in (".tif", ".tiff"):
+        import tifffile
+        img = tifffile.imread(image_path, is_ome=False)
+        if img.ndim > 3:
+            img = np.squeeze(img)
+    else:
+        img = skio.imread(image_path)
 
     # Remove noise
     nuclei, cytoplasm = _image_denoise(img, nuclear_channel, cytoplasm_channels, kernel_size)

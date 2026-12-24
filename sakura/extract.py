@@ -7,6 +7,7 @@ Functions:
 Copyright (c) 2026 Eric Lee
 """
 import os
+import re
 from typing import Union
 from pathlib import Path
 import pandas as pd
@@ -73,15 +74,25 @@ def _extract_tiffs_from_mcd(
     Extracting tiff files from MCD file.
     """
     with MCDFile(mcd_file) as MCD_handle:
+        used_names = set()
         for slide in MCD_handle.slides:
             for acquisition in slide.acquisitions:
                 try:
+                    raw_desc = (acquisition.description or "").strip()
+                    safe_desc = re.sub(r'[<>:"/\\|?*]+', "_", raw_desc).strip(" ._")
+                    if safe_desc:
+                        base_name = f"{Path(mcd_file).stem}_{safe_desc}"
+                        if base_name in used_names:
+                            base_name = f"{base_name}_s{slide.id}_a{acquisition.id}"
+                    else:
+                        base_name = f"{Path(mcd_file).stem}_s{slide.id}_a{acquisition.id}"
+                    used_names.add(base_name)
+
                     xtiff.to_tiff(img=MCD_handle.read_acquisition(acquisition),
-                                  file=Path(out_dir) / f"{Path(mcd_file).stem}_s{slide.id}_a{acquisition.id}.ome.tiff",
+                                  file=Path(out_dir) / f"{base_name}.ome.tiff",
                                   channel_names=acquisition.channel_labels,
                                   ome_xml_fun=_get_acquisition_ome_xml,
-                                  channel_fluors=acquisition.channel_names,
-                                  xml_metadata=MCD_handle.metadata.replace("\r\n", ""))
+                                  channel_fluors=acquisition.channel_names)
 
                 except Exception as e:
                     raise Exception(f"Error reading acquisition {acquisition.id} from file {MCD_handle.path.name}: {e}")
@@ -95,18 +106,13 @@ def _get_acquisition_ome_xml(
         pixel_size,
         pixel_depth,
         channel_fluors=None,
-        xml_metadata=None,
         **ome_xml_kwargs
 ) -> ET.ElementTree:
     """
-    Extracting ome.xml in MCD file.
+    Build standard OME-XML metadata with channel metal tags stored in `Fluor`.
     """
     element_tree = xtiff.get_ome_xml(img, image_name, channel_names, big_endian, pixel_size, pixel_depth,
                                      **ome_xml_kwargs)
-
-    root_elem = element_tree.getroot()
-
-    root_elem.set("Root", "Sakura")
 
     if channel_fluors is not None:
         assert len(channel_fluors) == img.shape[2]
@@ -117,24 +123,5 @@ def _get_acquisition_ome_xml(
 
         for channel_elem, channel_fluor in zip(channel_elems, channel_fluors):
             channel_elem.set("Fluor", channel_fluor)
-
-    if xml_metadata is not None:
-        structured_annot_elem = ET.SubElement(root_elem, "StructuredAnnotations")
-
-        xml_annot_elem = ET.SubElement(structured_annot_elem, "XMLAnnotation")
-
-        xml_annot_elem.set("ID", "Annotation:0")
-
-        xml_annot_value_elem = ET.SubElement(xml_annot_elem, "Value")
-
-        orig_metadata_elem = ET.SubElement(xml_annot_value_elem, "OriginalMetadata")
-
-        orig_metadata_key_elem = ET.SubElement(orig_metadata_elem, "Key")
-
-        orig_metadata_key_elem.text = "MCD-XML"
-
-        orig_metadata_value_elem = ET.SubElement(orig_metadata_elem, "Value")
-
-        orig_metadata_value_elem.text = xml_metadata
 
     return element_tree
