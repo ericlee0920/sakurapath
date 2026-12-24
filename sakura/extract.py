@@ -8,10 +8,12 @@ Copyright (c) 2026 Eric Lee
 """
 import os
 import re
+from io import BytesIO
 from typing import Union
 from pathlib import Path
 import pandas as pd
 from readimc import MCDFile
+import tifffile
 import xtiff
 from xml.etree import ElementTree as ET
 
@@ -88,11 +90,35 @@ def _extract_tiffs_from_mcd(
                         base_name = f"{Path(mcd_file).stem}_s{slide.id}_a{acquisition.id}"
                     used_names.add(base_name)
 
-                    xtiff.to_tiff(img=MCD_handle.read_acquisition(acquisition),
-                                  file=Path(out_dir) / f"{base_name}.ome.tiff",
-                                  channel_names=acquisition.channel_labels,
-                                  ome_xml_fun=_get_acquisition_ome_xml,
-                                  channel_fluors=acquisition.channel_names)
+                    img = MCD_handle.read_acquisition(acquisition)
+                    out_path = Path(out_dir) / f"{base_name}.ome.tiff"
+
+                    # Build OME-XML expecting TZCYXS shape, but write the (C, Y, X) array
+                    # directly via tifffile to avoid xtiff 0.7.x + tifffile 2026.x writing
+                    # 6D TZCYXS arrays as (Y, 1) pages.
+                    img_6d = img.reshape(1, 1, *img.shape, 1)
+                    ome_xml = _get_acquisition_ome_xml(
+                        img_6d,
+                        out_path.name,
+                        acquisition.channel_labels,
+                        False,
+                        None,
+                        None,
+                        channel_fluors=acquisition.channel_names,
+                    )
+                    with BytesIO() as buf:
+                        ome_xml.write(buf, encoding="utf-8", xml_declaration=True)
+                        description = buf.getvalue()
+
+                    big_tiff = img.nbytes > (2**32 - 2**25)
+                    with tifffile.TiffWriter(out_path, bigtiff=big_tiff, byteorder="<") as writer:
+                        writer.write(
+                            data=img,
+                            photometric="MINISBLACK",
+                            description=description,
+                            software="xtiff",
+                            metadata=None,
+                        )
 
                 except Exception as e:
                     raise Exception(f"Error reading acquisition {acquisition.id} from file {MCD_handle.path.name}: {e}")

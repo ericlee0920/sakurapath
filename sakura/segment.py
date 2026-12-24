@@ -7,6 +7,7 @@ Functions:
 Copyright (c) 2026 Eric Lee
 """
 import os
+import traceback
 import concurrent.futures
 import multiprocessing
 from typing import Union, Dict, Any, Optional
@@ -97,6 +98,7 @@ def run_cellpose_segmentation(
 
             except Exception as exc:
                 print(f"FOV {os.path.basename(img_path)} generated an exception: {exc}")
+                traceback.print_exception(type(exc), exc, exc.__traceback__)
 
     if not exp_dfs:
         raise RuntimeError(f"No FOVs were successfully segmented from '{in_dir}'.")
@@ -130,10 +132,14 @@ def run_cellpose_segmentation_single(
     file_name = os.path.basename(image_path)
     print(f"Processing {file_name}")
 
-    # Read image (bypass OME-series parser so newer tifffile reads raw (C, H, W) pages cleanly)
+    # Read image directly by TIFF pages (bypasses fragile OME-series reshaping in newer tifffile)
     if image_path.suffix.lower() in (".tif", ".tiff"):
         import tifffile
-        img = tifffile.imread(image_path, is_ome=False)
+        with tifffile.TiffFile(image_path, is_ome=False) as tif:
+            if len(tif.pages) > 1:
+                img = np.stack([page.asarray() for page in tif.pages], axis=0)
+            else:
+                img = tif.pages[0].asarray()
         if img.ndim > 3:
             img = np.squeeze(img)
     else:
