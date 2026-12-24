@@ -529,7 +529,7 @@ def _sample_potts_labels(
         sweeps: int = 5,
         gamma: float = 1.5
 ) -> np.ndarray:
-    """
+    r"""
     Constructs neighbor graph and updates labels based on neighbour labels via Potts model Gibbs sampler.
 
     For each cell $c$:

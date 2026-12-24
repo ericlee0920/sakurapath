@@ -75,7 +75,7 @@ def run_leiden(
 
     sc.tl.leiden(temp_adata, resolution=resolution)
 
-    adata.obs[new_key] = temp_adata.obs["leiden"].astype(int).astype("category")
+    adata.obs[new_key] = pd.Categorical(temp_adata.obs["leiden"].astype(int).to_numpy())
 
 
 def annotate_niches(
@@ -147,7 +147,7 @@ def annotate_niches(
 
     sc.tl.leiden(temp_adata, resolution=resolution)
 
-    adata.obs[new_key] = temp_adata.obs["leiden"].astype(int).astype("category")
+    adata.obs[new_key] = pd.Categorical(temp_adata.obs["leiden"].astype(int).to_numpy())
 
     adata.uns["niche_strategy"] = f"r={radius}"
 
@@ -369,7 +369,8 @@ def _transfer_labels_random_forest(
 
     X_ref = adata_ref[valid_ref, overlap_markers].X
     X_query = adata_query[:, overlap_markers].X
-    y_ref = ref_labels.to_numpy()[valid_ref]
+    # Convert object-dtype labels (e.g., int mixed with NaN before filtering) to a concrete dtype for sklearn
+    y_ref = pd.Series(ref_labels.to_numpy()[valid_ref]).infer_objects().to_numpy()
 
     if zscore:
         def _col_zscore(mat):
