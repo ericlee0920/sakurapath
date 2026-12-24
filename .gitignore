@@ -17,3 +17,6 @@ example/output/
 example/data/
 site/
 docs/tutorials/
+
+# Local-only notes
+CHANGELOG.md
