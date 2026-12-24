@@ -11,6 +11,8 @@ Functions:
 Copyright (c) 2026 Eric Lee
 """
 from typing import Union, List, Optional, Literal
+import importlib
+import inspect
 import os
 import numpy as np
 import pandas as pd
@@ -458,13 +460,28 @@ def _transfer_labels_celltypist(
         query_subset = adata_query.copy()
 
         print("Training CellTypist model...")
-        model = celltypist.train(
-            ref_subset,
-            labels=cluster_key,
-            feature_selection=feature_selection,
-            max_iter=max_iter,
-            check_expression=False,
-        )
+        # Compatibility shim: celltypist <=1.7.x passes `multi_class` and `n_jobs`
+        # to sklearn.linear_model.LogisticRegression, which were removed in sklearn >=1.8/1.10.
+        ct_train = importlib.import_module("celltypist.train")
+        orig_lr = ct_train.LogisticRegression
+        lr_params = inspect.signature(orig_lr.__init__).parameters
+        needs_shim = ("multi_class" not in lr_params) or ("n_jobs" not in lr_params)
+        if needs_shim:
+            def _compat_lr(*args, **kwargs):
+                return orig_lr(*args, **{k: v for k, v in kwargs.items() if k in lr_params})
+
+            ct_train.LogisticRegression = _compat_lr
+        try:
+            model = celltypist.train(
+                ref_subset,
+                labels=cluster_key,
+                feature_selection=feature_selection,
+                max_iter=max_iter,
+                check_expression=False,
+            )
+        finally:
+            if needs_shim:
+                ct_train.LogisticRegression = orig_lr
 
     print("Predicting labels on query data...")
     predictions = celltypist.annotate(
